@@ -1,0 +1,90 @@
+import React from 'react'
+import { Accordion } from 'react-bootstrap'
+import { FaqPageData, FaqPageSecondData, FaqPageThirdData } from '../../Data'
+
+import PagesHeader from '../../components/header/pagesHeader'
+import FaqCart from '../../components/faqSec/faqCart'
+
+import faqImage from '../../assets/faq-section-img.webp'
+
+import './faqPage.scss'
+
+const FaqPage = () => {
+    return (
+        <section className='FaqPage'>
+            <div className='container'>
+                <PagesHeader
+                    PagesWrapperHeading="FAQ"
+                    PagesWrapperDescription="Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusm tempor incididunt ut labore et dolore magna aliqua."
+                    PagesWrapperCurrentPageLink='/faq'
+                    PagesWrapperCurrentPageText="FAQ"
+                />
+                <div className='row row_custom'>
+                    <div className='col-lg-6 col_img_otr'>
+                        <div className='col_img_inr'>
+                            <img className='img' src={faqImage} alt='img' />
+                        </div>
+                    </div>
+                    <div className='col-lg-6 col_faq_otr'>
+                        <div className='col_faq_inr'>
+                            <h2 className='heading heading-h2'>General Questions Frequently Asked Questions?</h2>
+                            {FaqPageData.map((data) => (
+                                <Accordion defaultActiveKey="0" key={data.id}>
+                                    <FaqCart
+                                        KeyNum={data.KeyNum}
+                                        FaqCartNumber={data.FaqCartNumber}
+                                        FaqCartHeading={data.FaqCartHeading}
+                                        FAQCartDesc={data.FAQCartDesc}
+                                    />
+                                </Accordion>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+                <div className='row row_custom2'>
+                    <div className='col-lg-6 col_faq_otr'>
+                        <div className='col_faq_inr'>
+                            {FaqPageSecondData.map((data) => {
+                                return (
+                                    <Accordion>
+                                        <FaqCart
+                                            key={data.id}
+                                            KeyNum={data.KeyNum}
+                                            FaqCartNumber={data.FaqCartNumber}
+                                            FaqCartHeading={data.FaqCartHeading}
+                                            FAQCartDesc={data.FAQCartDesc}
+                                        />
+                                    </Accordion>
+                                )
+                            })}
+                        </div>
+                    </div>
+                    <div className='col-lg-6 col_faq_otr'>
+                        <div className='col_faq_inr'>
+                            {FaqPageThirdData.map((data) => {
+                                return (
+                                    <Accordion>
+                                        <FaqCart
+                                            key={data.id}
+                                            KeyNum={data.KeyNum}
+                                            FaqCartNumber={data.FaqCartNumber}
+                                            FaqCartHeading={data.FaqCartHeading}
+                                            FAQCartDesc={data.FAQCartDesc}
+                                        />
+                                    </Accordion>
+                                )
+                            })}
+                        </div>
+                    </div>
+                    <div className='col-lg-6 col_responsive_img_otr'>
+                        <div className='col_responsive_img_inr'>
+                            <img className='responsive_img' src={faqImage} alt='img' />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    )
+}
+
+export default FaqPage
